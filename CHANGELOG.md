@@ -10,7 +10,7 @@ All dates are UTC. The format follows [Keep a Changelog](https://keepachangelog.
 
 ### Release
 
-- Submitted to AMO as a listed add-on on 2026-12-22.
+- Approved and published on AMO on 2026-12-22.
 
 ## [5.3.2] - 2026-12-22
 
