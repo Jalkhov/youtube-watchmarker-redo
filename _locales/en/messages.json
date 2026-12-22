@@ -240,6 +240,6 @@
         "message": "$1 views"
     },
     "badgeWatched": {
-        "message": "WATCHED"
+        "message": "Watched"
     }
 }
