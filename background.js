@@ -1143,6 +1143,10 @@ let objReady = (async function() {
         await funcStorageset('extensions.Youwatch.Visualization.boolShowdate', false);
     }
 
+    if (await funcStorageget('extensions.Youwatch.Visualization.boolShownew') === null) {
+        await funcStorageset('extensions.Youwatch.Visualization.boolShownew', false);
+    }
+
     if (await funcStorageget('extensions.Youwatch.Visualization.boolHideprogress') === null) {
         await funcStorageset('extensions.Youwatch.Visualization.boolHideprogress', true);
     }
@@ -1156,11 +1160,19 @@ let objReady = (async function() {
     }
 
     if ((await funcStorageget('extensions.Youwatch.Stylesheet.strShowbadge') === null) || ((await funcStorageget('extensions.Youwatch.Stylesheet.strShowbadge')).indexOf('do not modify') === -1)) {
-        await funcStorageset('extensions.Youwatch.Stylesheet.strShowbadge', '.youwatch-mark::after { background-color:#000000; border-radius:2px; color:#FFFFFF; content:"' + strBadgewatched + '"; font-size:11px; left:4px; opacity:0.8; padding:3px 4px 3px 4px; position:absolute; top:4px; }');
+        await funcStorageset('extensions.Youwatch.Stylesheet.strShowbadge', '.youwatch-mark::after { background-color:#000000; border-radius:4px; color:#FFFFFF; content:"' + strBadgewatched + '"; font-size:12px; font-weight:500; line-height:18px; left:8px; opacity:0.8; padding:1px 4px 1px 4px; position:absolute; top:8px; }');
     }
 
     if ((await funcStorageget('extensions.Youwatch.Stylesheet.strShowdate') === null) || ((await funcStorageget('extensions.Youwatch.Stylesheet.strShowdate')).indexOf('do not modify') === -1)) {
         await funcStorageset('extensions.Youwatch.Stylesheet.strShowdate', '.youwatch-mark::after { content:"' + strBadgewatched + '" attr(watchdate); white-space:nowrap; }');
+    }
+
+    if ((await funcStorageget('extensions.Youwatch.Stylesheet.strShownew') === null) || ((await funcStorageget('extensions.Youwatch.Stylesheet.strShownew')).indexOf('do not modify') === -1)) {
+        await funcStorageset('extensions.Youwatch.Stylesheet.strShownew', '.youwatch-mark:has(yt-thumbnail-overlay-badge-view-model.ytThumbnailOverlayBadgeViewModelTopStart)::after { top:32px; }');
+    }
+
+    if ((await funcStorageget('extensions.Youwatch.Stylesheet.strHidenew') === null) || ((await funcStorageget('extensions.Youwatch.Stylesheet.strHidenew')).indexOf('do not modify') === -1)) {
+        await funcStorageset('extensions.Youwatch.Stylesheet.strHidenew', '.youwatch-mark yt-thumbnail-overlay-badge-view-model.ytThumbnailOverlayBadgeViewModelTopStart:has(.ytBadgeShapeThumbnailSpecial) { display:none !important; }');
     }
 
     if ((await funcStorageget('extensions.Youwatch.Stylesheet.strHideprogress') === null) || ((await funcStorageget('extensions.Youwatch.Stylesheet.strHideprogress')).indexOf('do not modify') === -1)) {
@@ -1306,6 +1318,18 @@ Search.init();
                 target: { tabId: objTab.id },
                 css: await funcStorageget('extensions.Youwatch.Stylesheet.strShowbadge'),
             });
+
+            if (await funcStorageget('extensions.Youwatch.Visualization.boolShownew') === String(true)) {
+                chrome.scripting.insertCSS({
+                    target: { tabId: objTab.id },
+                    css: await funcStorageget('extensions.Youwatch.Stylesheet.strShownew'),
+                });
+            } else {
+                chrome.scripting.insertCSS({
+                    target: { tabId: objTab.id },
+                    css: await funcStorageget('extensions.Youwatch.Stylesheet.strHidenew'),
+                });
+            }
         }
 
         if ((await funcStorageget('extensions.Youwatch.Visualization.boolShowbadge') === String(true)) && (await funcStorageget('extensions.Youwatch.Visualization.boolShowdate') === String(true))) {

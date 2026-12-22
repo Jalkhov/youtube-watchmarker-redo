@@ -71,6 +71,12 @@
     "visualizationShowdateHelp": {
         "message": "Add the date to the watched badge. Only visible when the badge is enabled."
     },
+    "visualizationShownewTitle": {
+        "message": "Show YouTube's NEW badge"
+    },
+    "visualizationShownewHelp": {
+        "message": "Keep YouTube's NEW label on watched videos, below the watched badge. When off, the watched badge replaces it."
+    },
     "visualizationHideprogressTitle": {
         "message": "Hide progress bars"
     },

@@ -71,6 +71,12 @@
     "visualizationShowdateHelp": {
         "message": "Añade la fecha a la etiqueta de visto. Solo se ve si la etiqueta está activada."
     },
+    "visualizationShownewTitle": {
+        "message": "Mostrar la etiqueta NUEVO de YouTube"
+    },
+    "visualizationShownewHelp": {
+        "message": "Mantén la etiqueta NUEVO de YouTube en los vídeos vistos, debajo de la etiqueta de visto. Si está desactivado, la etiqueta de visto la sustituye."
+    },
     "visualizationHideprogressTitle": {
         "message": "Ocultar las barras de progreso"
     },
