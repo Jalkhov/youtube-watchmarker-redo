@@ -22,7 +22,7 @@ Community fork of [Watchmarker for Youtube](https://github.com/sniklaus/youtube-
 - **Self-contained.** Restores the bundled assets that were missing from the repository: `idb.js` and jQuery. Dates use `Intl.DateTimeFormat` and downloads use a Blob. UI icons are inline SVG (no icon font) and the options page uses a small custom stylesheet instead of Bootstrap.
 - **Shorts support** and a `fetch` wrapper that preserves the original `Response`.
 - **English and Spanish UI.** The extension follows Firefox's language for its name, options page, dates and watched badge.
-- **Minimal permissions.** `webRequestBlocking` was removed, and `data_collection_permissions` is `none`.
+- **Minimal permissions.** `webRequestBlocking` and `webRequest` were removed, and `data_collection_permissions` is `none`.
 - **Local by design.** No telemetry, no developer server, no remote code. Only YouTube is contacted, with your existing session.
 
 Version history: [CHANGELOG.md](CHANGELOG.md).

@@ -29,12 +29,6 @@
     "conditionBrowhistHelp": {
         "message": "Mark it once Firefox records the video in your browsing history."
     },
-    "conditionYouprogTitle": {
-        "message": "When the player reports progress"
-    },
-    "conditionYouprogHelp": {
-        "message": "Mark it after YouTube receives playback progress from the player."
-    },
     "conditionYoubadgeTitle": {
         "message": "When YouTube shows its watched badge"
     },

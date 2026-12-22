@@ -60,9 +60,9 @@ The source code is available on GitHub. Licensed under GPL-3.0.
 
 - Fork of `sniklaus/youtube-watchmarker` 5.1.0. The name, identifier and orange icon are different so it cannot be confused with the original.
 - 5.2.1 only changes the icon (32/64/128 px variants) and has no functional changes; 5.2.0 contains the lifecycle and lookup fixes.
-- Main changes: Firefox event-page manifest, synchronous listener registration, port reconnection, lookup retries, restored assets, Shorts selector, `webRequestBlocking` removed.
+- Main changes: Firefox event-page manifest, synchronous listener registration, port reconnection, lookup retries, restored assets, Shorts selector, `webRequestBlocking` and `webRequest` removed.
 - No remote code or `eval`. The libraries in `content/` are official unmodified builds; versions and licenses are in `THIRD_PARTY.md`.
-- Permissions: `cookies` to authenticate against YouTube, `history` to read local history, `tabs` to update thumbnails, `webRequest` to observe progress, `declarativeNetRequest` for the `youtubei` headers. Full justification is in `README.md` and `PRIVACY.md`.
+- Permissions: `cookies` to authenticate against YouTube, `history` to read local history, `tabs` to update thumbnails, `declarativeNetRequest` for the `youtubei` headers. Full justification is in `README.md` and `PRIVACY.md`.
 - Tested with Firefox 158 headless: temporary load, background running, background termination, wake-up by searching from the options page, IndexedDB reads and writes.
 - Known limitations: YouTube history deletion with brand accounts (#170/#176), corrupted IndexedDB (#120), progress titles that sometimes store the URL.
 

@@ -36,7 +36,6 @@ The extension does **not** use telemetry, crash reporting, advertising, remote c
 - `storage`: save your settings locally.
 - `alarms`: run the optional periodic synchronization.
 - `scripting`: inject the CSS that hides progress bars, if you enable that option.
-- `webRequest`: observe YouTube watch-progress requests to mark videos. No request data is stored outside the local database.
 - `declarativeNetRequest` / `declarativeNetRequestWithHostAccess`: set the headers YouTube expects on its internal API requests.
 - Host permissions for `youtube.com` and `m.youtube.com`: the only sites the extension works with.
 

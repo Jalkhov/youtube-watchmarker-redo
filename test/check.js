@@ -36,6 +36,7 @@ assert(manifest.background.scripts[0] === 'idb.js', 'idb.js must load before bac
 assert(manifest.background.scripts.includes('background.js') === true, 'background.js must be loaded');
 
 assert(manifest.permissions.includes('webRequestBlocking') === false, 'webRequestBlocking is unused and must not be requested');
+assert(manifest.permissions.includes('webRequest') === false, 'webRequest is unused and must not be requested');
 assert(manifest.browser_specific_settings.gecko.data_collection_permissions.required.includes('none') === true, 'AMO requires data_collection_permissions');
 
 const locales = {};

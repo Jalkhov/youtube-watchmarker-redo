@@ -17,8 +17,7 @@
         "history",
         "scripting",
         "storage",
-        "tabs",
-        "webRequest"
+        "tabs"
     ],
 
     "host_permissions": ["*://www.youtube.com/*", "*://m.youtube.com/*"],

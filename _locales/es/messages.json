@@ -29,12 +29,6 @@
     "conditionBrowhistHelp": {
         "message": "Márcalo cuando Firefox registre el vídeo en tu historial de navegación."
     },
-    "conditionYouprogTitle": {
-        "message": "Cuando el reproductor informa progreso"
-    },
-    "conditionYouprogHelp": {
-        "message": "Márcalo cuando YouTube reciba progreso de reproducción del reproductor."
-    },
     "conditionYoubadgeTitle": {
         "message": "Cuando YouTube muestra su indicador de visto"
     },
