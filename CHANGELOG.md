@@ -20,7 +20,7 @@ First stable release with the new badge handling.
 
 ### Release
 
-- Submitted to AMO as a listed add-on on 2026-12-22.
+- Approved and published on AMO on 2026-12-22.
 
 ## [5.3.1] - 2026-10-27
 

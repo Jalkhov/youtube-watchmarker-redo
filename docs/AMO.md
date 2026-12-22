@@ -7,9 +7,9 @@ Checklist for submitting **Watchmarker Redo for YouTube** to addons.mozilla.org.
 - **Approved and public since 27 October 2026.**
 - Public page: https://addons.mozilla.org/firefox/addon/watchmarker-redo-for-youtube/
 - Add-on slug: `watchmarker-redo-for-youtube` (ID 3106729).
-- Current version: **5.3.1**, version ID 6630866, `public`; reviewed 2026-10-27T21:41:28Z.
-- Signed XPI: https://addons.mozilla.org/firefox/downloads/file/5174972/watchmarker_redo_for_youtube-5.3.1.xpi (SHA256 `87f6e9271e3453f658bc3cc37ad677b6c2ec1240ca628638a96cb7add3295058`, 122048 bytes).
-- Previous version: 5.2.1, version ID 6617236 (superseded by 5.3.1).
+- Current version: **5.3.2**, version ID 6905910, `public`; reviewed 2026-12-22T12:56:33Z.
+- Signed XPI: https://addons.mozilla.org/firefox/downloads/file/5449925/watchmarker_redo_for_youtube-5.3.2.xpi (SHA256 `c9a20421e17de445c127a51c30c027943ffd7ae646a986b7a2c3975c7965e5a6`, 124772 bytes).
+- Previous version: 5.3.1, version ID 6630866 (superseded by 5.3.2).
 - Privacy policy: set.
 - Developer page: https://addons.mozilla.org/en-US/developers/addon/watchmarker-redo-for-youtube/
 
@@ -95,7 +95,7 @@ If AMO asks for source code because of the minified libraries, attach the reposi
 
 ## 6. After approval
 
-Done for 5.3.1:
+Done for 5.3.2:
 
 - Downloaded the signed XPI from AMO and attached it to the GitHub release.
 - Updated the README, repository description and this status section to point to the public listing.
