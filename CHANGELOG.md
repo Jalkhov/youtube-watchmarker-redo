@@ -2,6 +2,16 @@
 
 All dates are UTC. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versioning follows [SemVer](https://semver.org/).
 
+## [5.3.3] - 2026-12-22
+
+### Fixed
+
+- Watched badge uses sentence case (`Visto` / `Watched`) to match YouTube's `Nuevo` / `New` badge.
+
+### Release
+
+- Submitted to AMO as a listed add-on on 2026-12-22.
+
 ## [5.3.2] - 2026-12-22
 
 First stable release with the new badge handling.
