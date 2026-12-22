@@ -2,6 +2,26 @@
 
 All dates are UTC. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versioning follows [SemVer](https://semver.org/).
 
+## [5.3.2] - 2026-12-22
+
+First stable release with the new badge handling.
+
+### Added
+
+- Setting to keep YouTube's NEW badge on watched videos, stacked below the watched badge.
+
+### Changed
+
+- The watched badge matches YouTube's thumbnail badge size and shape while keeping its dark color.
+
+### Removed
+
+- Unused `webRequest` permission, its dead listener and the player-progress setting.
+
+### Release
+
+- Submitted to AMO as a listed add-on on 2026-12-22.
+
 ## [5.3.1] - 2026-10-27
 
 First stable release of the options page overhaul.
