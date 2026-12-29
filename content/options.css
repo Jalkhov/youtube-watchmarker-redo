@@ -392,7 +392,23 @@ a {
 }
 
 .results:not(:empty) {
+    max-height: min(60vh, 560px);
     margin-top: 12px;
+    padding-right: 4px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+.search-more {
+    margin-top: 12px;
+}
+
+.search-more[hidden] {
+    display: none;
+}
+
+.search-more .status {
+    margin: 0 0 10px;
 }
 
 .result {

@@ -224,29 +224,6 @@
 
             <section class="section">
                 <div class="section-heading">
-                    <h2 data-i18n="searchHistory">Search history</h2>
-                    <p data-i18n="searchHistoryHelp">Find a video in your local watched history.</p>
-                </div>
-
-                <div class="section-body">
-                    <div class="searchbar" role="search">
-                        <input class="input" id="idSearch_Query" type="search" placeholder="Search by title..." autocomplete="off" aria-label="Search watched videos" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchAria" />
-
-                        <button class="button button-primary" id="idSearch_Lookup" type="button">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg>
-                            <svg class="icon icon-spin" aria-hidden="true" focusable="false" style="display:none;"><use href="#icon-loader-circle"></use></svg>
-                            <span data-i18n="search">Search</span>
-                        </button>
-                    </div>
-
-                    <p class="status" id="idSearch_Status" role="status" aria-live="polite"></p>
-
-                    <div id="idSearch_Results" class="results"></div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="section-heading">
                     <h2 data-i18n="yourData">Your data</h2>
                     <p data-i18n="yourDataHelp">Watched videos and settings stay in this browser. Export a backup before uninstalling or resetting.</p>
                 </div>
@@ -271,6 +248,34 @@
                             <button class="button button-danger" id="idDatabase_Resyes" data-i18n="deleteEverything">Delete everything</button>
                             <button class="button button-secondary" id="idDatabase_Resno" data-i18n="cancel">Cancel</button>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <h2 data-i18n="searchHistory">Search history</h2>
+                    <p data-i18n="searchHistoryHelp">Find a video in your local watched history.</p>
+                </div>
+
+                <div class="section-body">
+                    <div class="searchbar" role="search">
+                        <input class="input" id="idSearch_Query" type="search" placeholder="Search by title..." autocomplete="off" aria-label="Search watched videos" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchAria" />
+
+                        <button class="button button-primary" id="idSearch_Lookup" type="button">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg>
+                            <svg class="icon icon-spin" aria-hidden="true" focusable="false" style="display:none;"><use href="#icon-loader-circle"></use></svg>
+                            <span data-i18n="search">Search</span>
+                        </button>
+                    </div>
+
+                    <p class="status" id="idSearch_Status" role="status" aria-live="polite"></p>
+
+                    <div id="idSearch_Results" class="results"></div>
+
+                    <div class="search-more" id="idSearch_More" hidden>
+                        <p class="status" data-i18n="searchLimit">Showing the first 1,000 results. Refine your search or load more.</p>
+                        <button class="button button-secondary" id="idSearch_MoreButton" type="button" data-i18n="loadMore">Load more</button>
                     </div>
                 </div>
             </section>

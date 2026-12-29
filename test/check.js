@@ -74,6 +74,8 @@ assert(html.includes('bootstrap') === false, 'the options page must not referenc
 assert(fs.existsSync(path.join(root, 'content/options.css')) === true, 'options.css is missing');
 assert(html.includes('--bs-') === false && optionsJs.includes('--bs-') === false, 'options UI must not use Bootstrap CSS variables');
 assert(optionsJs.includes(".find('i')") === false, 'options JS must target .icon, not generic <i> elements');
+assert(html.indexOf('id="idDatabase_Export"') < html.indexOf('id="idSearch_Lookup"'), 'backup controls must appear before search history');
+assert(html.includes('id="idSearch_More"') === true && html.includes('id="idSearch_MoreButton"') === true, 'search limit UI is missing');
 
 for (const objMatch of html.matchAll(/<use href="#([^"]+)"/g)) {
     assert(symbols.has(objMatch[1]) === true, 'missing SVG symbol: ' + objMatch[1]);

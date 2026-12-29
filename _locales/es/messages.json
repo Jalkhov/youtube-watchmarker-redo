@@ -125,6 +125,12 @@
     "search": {
         "message": "Buscar"
     },
+    "searchLimit": {
+        "message": "Mostrando los primeros 1000 resultados. Refina tu búsqueda o carga más."
+    },
+    "loadMore": {
+        "message": "Cargar más"
+    },
     "yourData": {
         "message": "Tus datos"
     },

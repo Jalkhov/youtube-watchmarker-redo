@@ -406,14 +406,27 @@ jQuery(window.document).ready(async function() {
         });
     }
 
+    let intSearchBatchSize = 50;
+    let intSearchLimitStep = 1000;
+    let intSearchCap = intSearchLimitStep;
+    let objSearchObserver = null;
+
+    let funcSearchreset = function() {
+        jQuery('#idSearch_Lookup').data('intSkip', 0);
+        intSearchCap = intSearchLimitStep;
+
+        if (objSearchObserver !== null) {
+            objSearchObserver.disconnect();
+            objSearchObserver = null;
+        }
+
+        jQuery('#idSearch_More').attr('hidden', true);
+    };
+
     jQuery('#idSearch_Query')
         .on('keydown', function(objEvent) {
             if (objEvent.keyCode === 13) {
-                jQuery('#idSearch_Lookup')
-                    .data({
-                        'intSkip' : 0,
-                    })
-                ;
+                funcSearchreset();
 
                 jQuery('#idSearch_Lookup').triggerHandler('click');
             }
@@ -446,12 +459,10 @@ jQuery(window.document).ready(async function() {
         })
         .on('click', function(objEvent) {
             if (objEvent.originalEvent !== undefined) {
-                jQuery('#idSearch_Lookup')
-                    .data({
-                        'intSkip' : 0,
-                    })
-                ;
+                funcSearchreset();
             }
+
+            jQuery('#idSearch_More').attr('hidden', true);
 
             jQuery('#idSearch_Lookup')
                 .addClass('disabled')
@@ -476,7 +487,7 @@ jQuery(window.document).ready(async function() {
                 'objRequest': {
                     'strQuery': jQuery('#idSearch_Query').val(),
                     'intSkip': jQuery('#idSearch_Lookup').data('intSkip'),
-                    'intLength': 10,
+                    'intLength': intSearchBatchSize,
                 },
             });
         })
@@ -486,17 +497,24 @@ jQuery(window.document).ready(async function() {
                     if (objData.objResponse === null) {
                         funcSearchidle();
                         jQuery('#idSearch_Status').text(funcMessage('searchFailed'));
+
+                        if (jQuery('#idSearch_Results').children().length >= intSearchCap) {
+                            jQuery('#idSearch_More').removeAttr('hidden');
+                        }
+
                         return;
                     }
 
                     funcSearchidle();
                     jQuery('#idSearch_Status').text('');
 
-                    if (jQuery('#idSearch_Lookup').data('intSkip') === 0) {
+                    let intCurrentSkip = parseInt(jQuery('#idSearch_Lookup').data('intSkip'), 10) || 0;
+
+                    if (intCurrentSkip === 0) {
                         jQuery('#idSearch_Results').empty();
                     }
 
-                    if ((jQuery('#idSearch_Lookup').data('intSkip') === 0) && (objData.objResponse.objVideos.length === 0)) {
+                    if ((intCurrentSkip === 0) && (objData.objResponse.objVideos.length === 0)) {
                         jQuery('#idSearch_Status').text(funcMessage('noVideos'));
                     }
 
@@ -573,24 +591,36 @@ jQuery(window.document).ready(async function() {
                         jQuery('#idSearch_Results').append(objResult);
                     }
 
-                    if (objData.objResponse.objVideos.length === 10) {
-                        jQuery('#idSearch_Results').children().eq(-1)
-                            .each(function() {
-                                new IntersectionObserver(function(objEntries, objObserver) {
-                                    if (objEntries[0].isIntersecting === true) {
-                                        objObserver.unobserve(objEntries[0].target);
+                    let intNextSkip = intCurrentSkip + objData.objResponse.objVideos.length;
+                    jQuery('#idSearch_Lookup').data('intSkip', intNextSkip);
 
-                                        jQuery('#idSearch_Lookup')
-                                            .data({
-                                                'intSkip' : jQuery('#idSearch_Lookup').data('intSkip') + 10,
-                                            })
-                                        ;
+                    if (objSearchObserver !== null) {
+                        objSearchObserver.disconnect();
+                        objSearchObserver = null;
+                    }
+
+                    if (objData.objResponse.objVideos.length === intSearchBatchSize) {
+                        if (intNextSkip < intSearchCap) {
+                            let objLastResult = jQuery('#idSearch_Results').children().eq(-1).get(0);
+
+                            if (objLastResult !== undefined) {
+                                objSearchObserver = new IntersectionObserver(function(objEntries, objObserver) {
+                                    if (objEntries[0].isIntersecting === true) {
+                                        objObserver.disconnect();
+                                        objSearchObserver = null;
 
                                         jQuery('#idSearch_Lookup').triggerHandler('click');
                                     }
-                                }).observe(this)
-                            })
-                        ;
+                                }, {
+                                    'root': document.getElementById('idSearch_Results'),
+                                    'rootMargin': '0px 0px 80px 0px',
+                                });
+
+                                objSearchObserver.observe(objLastResult);
+                            }
+                        } else {
+                            jQuery('#idSearch_More').removeAttr('hidden');
+                        }
                     }
 
                 } else if (objData.strMessage === 'searchDelete') {
@@ -624,6 +654,14 @@ jQuery(window.document).ready(async function() {
         })
         .each(function() {
             jQuery(this).triggerHandler('click');
+        })
+    ;
+
+    jQuery('#idSearch_MoreButton')
+        .on('click', function() {
+            intSearchCap += intSearchLimitStep;
+            jQuery('#idSearch_More').attr('hidden', true);
+            jQuery('#idSearch_Lookup').triggerHandler('click');
         })
     ;
 
