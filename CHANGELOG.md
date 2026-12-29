@@ -2,6 +2,22 @@
 
 All dates are UTC. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versioning follows [SemVer](https://semver.org/).
 
+## [5.4.0] - 2026-12-29
+
+### Added
+
+- "Load more" button after the first 1,000 search results.
+- Full extension name in the options page heading and toolbar button title.
+
+### Changed
+
+- Search results load in batches of 50 inside a scrollable panel, so the options page no longer grows with every match.
+- Moved Import history and Your data above Search history.
+
+### Release
+
+- Submitted to AMO as a listed add-on on 2026-12-29.
+
 ## [5.3.3] - 2026-12-22
 
 ### Fixed
