@@ -265,6 +265,17 @@ const functionMain = async function() {
             'summary should show the imported videos'
         );
 
+        const objStyles = await functionPage(`chrome.storage.local.get([
+            'extensions.Youwatch.Stylesheet.strFadeout',
+            'extensions.Youwatch.Stylesheet.strGrayout',
+        ])`);
+        for (const strKey of ['extensions.Youwatch.Stylesheet.strFadeout', 'extensions.Youwatch.Stylesheet.strGrayout']) {
+            assert(
+                objStyles[strKey].includes('.ytp-modern-videowall-still-image') === true,
+                strKey + ' should cover modern end-screen suggestions'
+            );
+        }
+
         assert.strictEqual(
             await functionPage(`(() => {
                 const objExport = document.getElementById('idDatabase_Export');
