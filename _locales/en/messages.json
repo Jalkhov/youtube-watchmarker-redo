@@ -164,6 +164,12 @@
     "working": {
         "message": "Working..."
     },
+    "done": {
+        "message": "Done"
+    },
+    "error": {
+        "message": "Error"
+    },
     "close": {
         "message": "Close"
     },

@@ -251,6 +251,19 @@ const functionMain = async function() {
             })()`)) === true;
         }, 'fake backup import', 30000);
 
+        const objImportTitle = await functionPage(`(() => {
+            const objTitle = document.getElementById('idLoading_Title');
+            return {
+                text: objTitle.textContent.trim(),
+                expectedDone: chrome.i18n.getMessage('done'),
+                spin: objTitle.querySelector('svg').classList.contains('icon-spin'),
+                href: objTitle.querySelector('use').getAttribute('href'),
+            };
+        })()`);
+        assert.strictEqual(objImportTitle.text, objImportTitle.expectedDone, 'import dialog should show the done title');
+        assert.strictEqual(objImportTitle.spin, false, 'import dialog should stop the spinner');
+        assert.strictEqual(objImportTitle.href, '#icon-square-check', 'import dialog should show the success icon');
+
         await functionPage(`(() => {
             document.getElementById('idLoading_Close').click();
             return true;
@@ -374,6 +387,16 @@ const functionMain = async function() {
                 return objContainer.classList.contains('is-open') && objClose.classList.contains('disabled') === false;
             })()`)) === true;
         }, 'video deletion', 10000);
+        assert.strictEqual(
+            await functionPage(`(() => {
+                const objTitle = document.getElementById('idLoading_Title');
+                return objTitle.querySelector('svg').classList.contains('icon-spin') === false &&
+                    objTitle.querySelector('use').getAttribute('href') === '#icon-square-check' &&
+                    objTitle.textContent.trim() === chrome.i18n.getMessage('done');
+            })()`),
+            true,
+            'delete dialog should show the done title without a spinner'
+        );
         assert.strictEqual(
             await functionPage(`document.querySelectorAll('#idSearch_Results .result').length`),
             0,

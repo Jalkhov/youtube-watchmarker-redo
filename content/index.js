@@ -143,9 +143,19 @@ let funcRefreshsummary = async function() {
 
 let funcLoading = function(strMessage, strProgress) {
     jQuery('#idLoading_Container').addClass('is-open');
+    jQuery('#idLoading_Title use').attr('href', '#icon-loader-circle');
+    jQuery('#idLoading_Title svg').addClass('icon-spin');
+    jQuery('#idLoading_Title span').text(funcMessage('working'));
     jQuery('#idLoading_Message').text(strMessage);
     jQuery('#idLoading_Progress').text(strProgress === undefined ? '...' : strProgress);
     jQuery('#idLoading_Close').addClass('disabled');
+};
+
+let funcLoadingfinish = function(boolSuccess) {
+    jQuery('#idLoading_Title use').attr('href', boolSuccess ? '#icon-square-check' : '#icon-circle-alert');
+    jQuery('#idLoading_Title svg').removeClass('icon-spin');
+    jQuery('#idLoading_Title span').text(funcMessage(boolSuccess ? 'done' : 'error'));
+    jQuery('#idLoading_Close').removeClass('disabled');
 };
 
 let funcDownload = function(strData, strFilename, strType) {
@@ -189,17 +199,16 @@ jQuery(window.document).ready(async function() {
                             .text(funcMessage('exportFailed'))
                         ;
 
+                        funcLoadingfinish(false);
                     } else if (objData.objResponse !== null) {
                         jQuery('#idLoading_Message')
                             .text(funcMessage('backupExported'))
                         ;
 
                         funcDownload(btoa(unescape(encodeURIComponent(JSON.stringify(objData.objResponse.objVideos)))), new Date().getFullYear() + '.' + ('0' + (new Date().getMonth() + 1)).slice(-2) + '.' + ('0' + new Date().getDate()).slice(-2) + '.database', 'application/octet-stream');
-                    }
 
-                    jQuery('#idLoading_Close')
-                        .removeClass('disabled')
-                    ;
+                        funcLoadingfinish(true);
+                    }
 
                 } else if (objData.strMessage === 'databaseExport-progress') {
                     jQuery('#idLoading_Progress')
@@ -242,14 +251,14 @@ jQuery(window.document).ready(async function() {
                 } catch (objError) {
                     jQuery('#idLoading_Message').text(funcMessage('backupReadFailed'));
                     jQuery('#idLoading_Progress').text(funcMessage('backupReadHelp'));
-                    jQuery('#idLoading_Close').removeClass('disabled');
+                    funcLoadingfinish(false);
                 }
             };
 
             objFilereader.onerror = function() {
                 jQuery('#idLoading_Message').text(funcMessage('fileReadFailed'));
                 jQuery('#idLoading_Progress').text(funcMessage('fileReadHelp'));
-                jQuery('#idLoading_Close').removeClass('disabled');
+                funcLoadingfinish(false);
             };
 
             objFilereader.readAsText(objFile, 'utf-8');
@@ -264,16 +273,14 @@ jQuery(window.document).ready(async function() {
                             .text(funcMessage('importFailed'))
                         ;
 
+                        funcLoadingfinish(false);
                     } else if (objData.objResponse !== null) {
                         jQuery('#idLoading_Message')
                             .text(funcMessage('backupImported'))
                         ;
 
+                        funcLoadingfinish(true);
                     }
-
-                    jQuery('#idLoading_Close')
-                        .removeClass('disabled')
-                    ;
 
                 } else if (objData.strMessage === 'databaseImport-progress') {
                     jQuery('#idLoading_Progress')
@@ -334,16 +341,14 @@ jQuery(window.document).ready(async function() {
                             .text(funcMessage('browserHistoryFailed'))
                         ;
 
+                        funcLoadingfinish(false);
                     } else if (objData.objResponse !== null) {
                         jQuery('#idLoading_Message')
                             .text(funcMessage('browserHistoryImported'))
                         ;
 
+                        funcLoadingfinish(true);
                     }
-
-                    jQuery('#idLoading_Close')
-                        .removeClass('disabled')
-                    ;
 
                 } else if (objData.strMessage === 'historySynchronize-progress') {
                     jQuery('#idLoading_Progress')
@@ -374,16 +379,14 @@ jQuery(window.document).ready(async function() {
                             .text(funcMessage('youtubeHistoryFailed'))
                         ;
 
+                        funcLoadingfinish(false);
                     } else if (objData.objResponse !== null) {
                         jQuery('#idLoading_Message')
                             .text(funcMessage('youtubeHistoryImported'))
                         ;
 
+                        funcLoadingfinish(true);
                     }
-
-                    jQuery('#idLoading_Close')
-                        .removeClass('disabled')
-                    ;
 
                 } else if (objData.strMessage === 'youtubeSynchronize-progress') {
                     jQuery('#idLoading_Progress')
@@ -629,6 +632,7 @@ jQuery(window.document).ready(async function() {
                             .text(funcMessage('deleteFailed'))
                         ;
 
+                        funcLoadingfinish(false);
                     } else if (objData.objResponse !== null) {
                         jQuery('#idLoading_Message')
                             .text(funcMessage('videoDeleted'))
@@ -638,11 +642,9 @@ jQuery(window.document).ready(async function() {
                             objPendingdelete.remove();
                             objPendingdelete = null;
                         }
-                    }
 
-                    jQuery('#idLoading_Close')
-                        .removeClass('disabled')
-                    ;
+                        funcLoadingfinish(true);
+                    }
 
                 } else if (objData.strMessage === 'searchDelete-progress') {
                     jQuery('#idLoading_Progress')
